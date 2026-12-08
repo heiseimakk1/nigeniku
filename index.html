@@ -1331,7 +1331,7 @@ function takeShot(){try{draw();const S=1080,c=document.createElement('canvas');c
   shotURL=c.toDataURL('image/jpeg',.88);shotBlob=null;c.toBlob(b=>{shotBlob=b},'image/jpeg',.88)}catch(e){shotURL=null;shotBlob=null}}
 function milestones(){if(state!=='play')return;if(msA<1&&T>=30){msA=1;popup(0,1.42,'タレ肉が出はじめた','')}if(msA<2&&T>=60){msA=2;popup(0,1.42,'腕が追い越してくる','')}}
 function showOver(){SFX.over();lastShare={name:K.name,t:Math.floor(alive*10)/10};const s=Math.floor(alive*10)/10,pb=SAVE.bestT[KIND]||0,nb=s>pb,pAll=Math.max(0,...Object.values(SAVE.bestT||{})),nAll=s>pAll;if(nb)SAVE.bestT[KIND]=s;best=SAVE.bestT[KIND]||0;
-  SAVE.plays=(SAVE.plays||0)+1;const run={time:alive,just:justN,plays:SAVE.plays},news=ORDER.filter(k=>UNLOCK[k]&&!SAVE.unlocked.includes(k)&&UNLOCK[k].ok(run));news.forEach(k=>SAVE.unlocked.push(k));saveData();
+  if(alive>=60){/* 平成末期ミッション：60秒生き残る */(()=>{try{const c=JSON.parse(localStorage.getItem('heisei_clear')||'{}');if(!c['niku']){c['niku']=Date.now();localStorage.setItem('heisei_clear',JSON.stringify(c))}}catch(e){}})()}SAVE.plays=(SAVE.plays||0)+1;const run={time:alive,just:justN,plays:SAVE.plays},news=ORDER.filter(k=>UNLOCK[k]&&!SAVE.unlocked.includes(k)&&UNLOCK[k].ok(run));news.forEach(k=>SAVE.unlocked.push(k));saveData();
   $('overT').textContent=K.name+'が食べられた';
   $('big').innerHTML=`<span class="k">生存時間</span><b>${s.toFixed(1)}<small style="font-size:28px;font-weight:600;margin-left:2px">秒</small></b>${nb?`<span class="newpill">${K.name}の最高記録</span>`:''}`;
   if(nAll)$('big').insertAdjacentHTML('afterbegin','<div class="recall">全肉の最高記録</div>');
